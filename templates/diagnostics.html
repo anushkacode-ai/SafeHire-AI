@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeHire AI local diagnostics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v='3') }}">
+</head>
+<body>
+    <main class="main diagnostics-main">
+        <section class="panel">
+            <h1>Local input diagnostics</h1>
+            <p class="field-note">This page compares extraction, the training-time text cleaner, tokenizer coverage, and the exact 200-token model input. Submitted content is returned only in this response and is not logged or saved. Use it only on a trusted local machine.</p>
+            <p class="field-note"><strong>Model limitation:</strong> the training notebook uses 13 combined fields, while the app typically receives only job description text. Even identical model inputs do not make this model validated for the app's narrower input.</p>
+            <form action="{{ url_for('diagnostics') }}" method="post" enctype="multipart/form-data" class="analysis-form">
+                <label class="input-label" for="combined_text">Pasted job description</label>
+                <textarea name="combined_text" id="combined_text" placeholder="Paste the same job description used in the PDF and URL comparison..."></textarea>
+                <label class="input-label" for="pdf_file">PDF upload</label>
+                <input class="file-input" type="file" name="pdf_file" id="pdf_file" accept="application/pdf,.pdf">
+                <label class="input-label" for="job_url">Public job URL</label>
+                <input class="url-input" type="url" name="job_url" id="job_url" placeholder="https://example.com/careers/job">
+                <button type="submit" class="cta-button">Compare inputs</button>
+            </form>
+            <p><a href="{{ url_for('home') }}">Back to SafeHire AI</a></p>
+        </section>
+
+        {% if error %}<section class="panel"><p class="field-note">{{ error }}</p></section>{% endif %}
+        {% if reports is not none %}
+            <section class="panel">
+                <h2>Comparison</h2>
+                {% if report_count is defined and report_count > 1 %}
+                    <p>All padded model inputs identical: <strong>{{ 'Yes' if identical_inputs else 'No' }}</strong></p>
+                {% endif %}
+                <p class="field-note">Model output is not a calibrated probability. The extracted text below may include unrelated page content; compare it with the intended job description.</p>
+            </section>
+            {% for report in reports %}
+                <section class="panel diagnostic-report">
+                    <h2>{{ report.label }}</h2>
+                    {% if report.error %}<p class="field-note">{{ report.error }}</p>{% endif %}
+                    {% if report.extracted %}
+                        <p><strong>Model output:</strong> {{ '%.6f'|format(report.score) }}{% if report.input_shape %} &nbsp; <strong>Input shape:</strong> {{ report.input_shape }}{% endif %}</p>
+                        <p><strong>Tokenizer coverage:</strong> {{ report.known_count }}/{{ report.token_count }} words retained; {{ report.unknown_count }} out of vocabulary or beyond the 10,000-word limit. First unknown examples: {{ report.unknown_examples|join(', ') if report.unknown_examples else 'None' }}.</p>
+                        <p><strong>Tokens before padding:</strong> {{ report.input_ids|length }}; truncated from start to 200: {{ report.truncated_count }}.</p>
+                        <details><summary>Extracted text</summary><pre>{{ report.extracted }}</pre></details>
+                        <details><summary>Text after the notebook cleaner and layout whitespace normalization</summary><pre>{{ report.normalized }}</pre></details>
+                        <details><summary>Token IDs before padding (pre-padding/pre-truncation)</summary><pre>{{ report.input_ids|join(' ') }}</pre></details>
+                        <details><summary>Exact 200-value model input</summary><pre>{{ report.padded_ids|join(' ') }}</pre></details>
+                    {% endif %}
+                </section>
+            {% endfor %}
+        {% endif %}
+    </main>
+</body>
+</html>

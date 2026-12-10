@@ -353,3 +353,16 @@ body {
         min-height: 380px;
     }
 }
+
+/* Multi-source input controls */
+.input-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 8px 0 18px; }
+.input-tab { border: 1px solid #3a3d47; border-radius: 10px; padding: 12px 8px; background: #22242b; color: #c9cbd2; font: inherit; font-size: .92rem; cursor: pointer; }
+.input-tab:hover { border-color: #5279d6; }
+.input-tab.active { color: #fff; background: rgba(30,79,168,.35); border-color: #2a5bd6; }
+.input-mode[hidden] { display: none !important; }
+.file-input, .url-input { display: block; width: 100%; margin-top: 12px; padding: 16px; border: 1px solid #3a3d47; border-radius: 12px; background: #22242b; color: var(--text); font: inherit; }
+.url-input:focus, .file-input:focus { outline: none; border-color: #2a5bd6; box-shadow: 0 0 0 2px rgba(30,79,168,.25); }
+.field-note { color: var(--muted); font-size: .88rem; line-height: 1.55; margin: 10px 0 0; }
+.source-note { margin-top: 14px; text-align: center; color: var(--muted); font-size: .9rem; line-height: 1.6; overflow-wrap: anywhere; }
+.source-note a { color: #8db2ff; }
+@media (max-width: 640px) { .input-tabs { grid-template-columns: 1fr; } }
