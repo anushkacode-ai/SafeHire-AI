@@ -1,12 +1,5 @@
 # SafeHire AI – Job Posting Fraud Risk Screening System
 
-\<p align="center">   \<strong>An AI/ML-powered web application for screening online job postings for patterns associated with fraudulent advertisements.\</strong> \</p>
-
-\<p align="center">   \<img src="[https://img.shields.io/badge/Python-3-blue?logo=python](https://img.shields.io/badge/Python-3-blue?logo=python)" alt="Python">   \<img src="[https://img.shields.io/badge/Flask-Web%20Framework-black?logo=flask](https://img.shields.io/badge/Flask-Web%20Framework-black?logo=flask)" alt="Flask">   \<img src="[https://img.shields.io/badge/Machine%20Learning-scikit--learn-orange](https://img.shields.io/badge/Machine%20Learning-scikit--learn-orange)" alt="Machine Learning">   \<img src="[https://img.shields.io/badge/Model-TF--IDF%20%2B%20Logistic%20Regression-green](https://img.shields.io/badge/Model-TF--IDF%20%2B%20Logistic%20Regression-green)" alt="Model"> \</p>
-
----
-
-## About the Project
 
 **SafeHire AI** is a web-based job-posting risk screening application developed to help job seekers identify potentially suspicious employment advertisements.
 
@@ -26,17 +19,7 @@ The application extracts and processes the job-posting content using a shared ma
 
 ---
 
-## Project Preview
 
-Add actual screenshots of your application in this section.
-
-| Text Input     | PDF Input      | URL Input      |
-| -------------- | -------------- | -------------- |
-| Add screenshot | Add screenshot | Add screenshot |
-
-**Dashboard Result:** Add a screenshot showing the prediction result and model score.
-
----
 
 ## Key Features
 
@@ -51,9 +34,6 @@ Add actual screenshots of your application in this section.
 
 ---
 
-## How SafeHire AI Works
-
-\<pre>              USER INPUT                  |        +---------+---------+        |         |         |       TEXT      PDF       URL        |         |         |        |    PDF Extraction |        |         |    Webpage Retrieval        |         |         |        |         |    HTML Parsing        |         |         |        +---------+---------+                  |            TEXT CLEANING                  |           TF-IDF VECTORIZER                  |        LOGISTIC REGRESSION                  |             MODEL SCORE                  |        THRESHOLD COMPARISON               0.25                  |         +--------+--------+         |                 |       < 0.25             >= 0.25         |                 |    LOWER MODEL-       POTENTIALLY    INDICATED RISK     FRAUDULENT         |                 |         +--------+--------+                  |           RESULT DASHBOARD \</pre>
 
 ### Step-by-Step Workflow
 
@@ -273,7 +253,7 @@ The `templates` and `static` folders represent the application's frontend resour
 ### 1. Clone the Repository
 
 ```bash
-git clone <YOUR-GITHUB-REPOSITORY-URL>
+git clone <https://github.com/anushkacode-ai/SafeHire-AI>
 ```
 
 ### 2. Navigate to the Project Directory
